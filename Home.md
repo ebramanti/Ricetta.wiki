@@ -1,1 +1,1 @@
-Welcome to the Ingredients wiki!
+Welcome to the Ricetta wiki!
