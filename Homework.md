@@ -47,12 +47,12 @@ Polymorphism is used to derive something from a base type. The book provides a f
 
 Information hiding is where objects present themselves to the outside world as being simpler than they truly are. This is helpful in program comprehension in a few ways. Information hiding allows for complicated functions and attributes to be hidden away inside the object. It makes interactions simpler without having to manage multiple functions for multiple objects, and it makes it easier to understand the software functionality.
 
-# Problem 4.1
+## Problem 4.1
 #### Draw a class diagram of a small banking system showing the associations between three classes: the bank, the customer, and the account.
 
 ![Problem 4.1 UML](http://i.imgur.com/4gwjZ1I.jpg)
 
-# Problem 4.9
+## Problem 4.9
 #### Explain the meaning of the activity diagram in Figure 4.15 in the textbook.
 
 Figure 4.15 is demonstrating the activity of using version control. You first checkout your code from some source, and then you begin adding your changes to the codebase. If there are no other people working with you on this Git project, then you can go ahead and commit your changes without worry of conflicts. However, if there are other members of the Git repository, then you must first update your code and check for conflicts in the codebase. If there are none, commit; if there are, resolve the conflict and then commit.
