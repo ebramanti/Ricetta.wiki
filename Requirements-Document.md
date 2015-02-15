@@ -94,20 +94,34 @@ Ricetta is a web application, therefore the application requires a browser envir
 ### Instructor Notes and Feedback Comments
 #### Introduction Section
 1. Nice description here.  Fix "as so to" to say "so as to" near the end of paragraph 1.
+2. General note: Specify your "shall" statements from the system point of view: "The system shall ...." rather than "the user shall be able to ...."
+3. You say there are three parts, but you describe five parts in your document.  Maybe expand the description a but to tell which of the "three parts" concerns which of the five sub-sections in your requirements.
 
 #### Functional Requirements Section
 1. Missing requirement 1.2.1.2 (mis-numbered?) -- this would be a good place to insert a requirement that says what the recipe display list will appear; will it be a table?  A drop down list? A single web page with a div for each recipe?
-2. Specify your "shall" statements from the system point of view: "The system shall ...." rather than "the user shall be able to ...."
-3. 1.2.1.3 -- What is the mechanism for the user to select recipes?  Clicking on them?  What "will" happen when a recipe is selected?
-4. 1.2.1.4 -- What is the mechanism for the user to remove recipes?  Clicking on them?  With a button?  With an icon?  What "will" the user see when the recipe is deleted?
-5. 1.2.1.5 -- What is the mechanism for attached tags?  With a button?  With an icon?  How are the multiple selections done?
-6. 1.2.1.6 -- What is the mechanism for displayed date for the recipe, meaning what does the application display to the user?
-7. 1.2.1.7 -- How is the shared link displayed, meaning what does the application display to the user?
-8. 1.2.2.2 -- Break this into a requirement and a "should" statement containing the parenthetical; "For example, entry of the cook time, prep time, steps, and ingredients should all be supported."
-9. 1.2.2.3 -- What is the mechanism for the user to share recipes? With a button? With an entry field?  How will the other user be identified?  How will the user FIND the person's ID with which to share?
-10. 1.2.2.4 -- What is the mechanism for toggling?
+2. 1.2.1.3 -- What is the mechanism for the user to select recipes?  Clicking on them?  What "will" happen when a recipe is selected?  At least 2-3 more requirements here.
+3. 1.2.1.4 -- What is the mechanism for the user to remove recipes?  Clicking on them?  With a button?  With an icon?  What "will" the user see when the recipe is deleted?  At least 5-6 more requirements here.
+4. 1.2.1.5 -- What is the mechanism for attached tags?  With a button?  With an icon?  How are the multiple selections done?  At least 2-3 more requirements here.
+5. 1.2.1.6 -- What is the mechanism for displayed date for the recipe, meaning what does the application display to the user?  At least 4-5 more requirements here.
+6. 1.2.1.7 -- How is the shared link displayed, meaning what does the application display to the user?  At least 2-3 more requirements here.
+7. 1.2.2.2 -- Break this into a requirement and a "should" statement containing the parenthetical; "For example, entry of the cook time, prep time, steps, and ingredients should all be supported."
+8. 1.2.2.3 -- What is the mechanism for the user to share recipes? With a button? With an entry field?  How will the other user be identified?  How will the user FIND the person's ID with which to share?  Several more requirements here.
+9. 1.2.2.4 -- What is the mechanism for toggling?
+10. 1.2.2.5 -- What is the mechanism/algorithm for auto-save?  How often will it occur?  Several more requirements here.
+11. 1.2.3.2 and 1.2.3.3 -- break the parentheticals into "will" statements as I've described previously.
+12. 1.2.3.4 -- what about adding the photo in the first place?  What is the maximum size of the photo?  What types of graphics are supported?  Several more requirements here.
+13. 1.2.3.5 -- How is blocking accomplished from the user point of view (button, checkbox, etc.)?  What does the blocked user see?  What if any method is available to protest the blockage?
+14. 1.2.3.6 -- What is meant by "see" other users?  Will the application facilitate dating?  I think you mean "see the profile of" other users.
+15. 1.2.4.1 -- What is the mechanism for marking recipes "public"?  Specify.
+16. 1.2.4.2 -- What is the mechanism for sorting?  Specify.
+17. 1.2.4.3 -- Good place for a "will" statement...
+18. 1.2.4.5 -- How is "most popular" determined?  Will this be kept in the database or will there be a "business logic" algorithm to determine it at the time the query is made?
+19. 1.2.5.4 -- What is meant by the term "redirect"?  This needs explaining.
 
 #### Performance Requirements Section
+1. 1.3.1.2 -- Is it the case that more specific search will be faster than general search?  It's often been my experience that the opposite is true.  Also, what specific attributes will be allowed in search, and what mechanism will be employed to allow their selection?
+2. 1.3.2.1 -- What filter criteria are provided?
+3. 1.3.4.2 -- What is the mechanism for pagination division?
 
 #### Environment Requirements Section
-1. This section is fine, with one exception.  I like how you specified Chrome requirements as the baseline, but how do you know that Chrome "represents the greater set of platforms"?  Making a claim requires some backup citation...
+1. This section is fine, with two exceptions.  First, in 1.4.1 what are the "proper dependencies"?  These must be specified.  Second, I like how you specified Chrome requirements as the baseline, but how do you know that Chrome "represents the greater set of platforms"?  Making a claim requires some backup citation...
