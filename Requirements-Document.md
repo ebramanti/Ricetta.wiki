@@ -89,3 +89,25 @@ Ricetta is a web application, therefore the application requires a browser envir
                          Debian 7+, 
                          OpenSuSE 12.2+, 
                          Fedora Linux 17
+
+-----
+### Instructor Notes and Feedback Comments
+#### Introduction Section
+1. Nice description here.  Fix "as so to" to say "so as to" near the end of paragraph 1.
+
+#### Functional Requirements Section
+1. Missing requirement 1.2.1.2 (mis-numbered?) -- this would be a good place to insert a requirement that says what the recipe display list will appear; will it be a table?  A drop down list? A single web page with a div for each recipe?
+2. Specify your "shall" statements from the system point of view: "The system shall ...." rather than "the user shall be able to ...."
+3. 1.2.1.3 -- What is the mechanism for the user to select recipes?  Clicking on them?  What "will" happen when a recipe is selected?
+4. 1.2.1.4 -- What is the mechanism for the user to remove recipes?  Clicking on them?  With a button?  With an icon?  What "will" the user see when the recipe is deleted?
+5. 1.2.1.5 -- What is the mechanism for attached tags?  With a button?  With an icon?  How are the multiple selections done?
+6. 1.2.1.6 -- What is the mechanism for displayed date for the recipe, meaning what does the application display to the user?
+7. 1.2.1.7 -- How is the shared link displayed, meaning what does the application display to the user?
+8. 1.2.2.2 -- Break this into a requirement and a "should" statement containing the parenthetical; "For example, entry of the cook time, prep time, steps, and ingredients should all be supported."
+9. 1.2.2.3 -- What is the mechanism for the user to share recipes? With a button? With an entry field?  How will the other user be identified?  How will the user FIND the person's ID with which to share?
+10. 1.2.2.4 -- What is the mechanism for toggling?
+
+#### Performance Requirements Section
+
+#### Environment Requirements Section
+1. This section is fine, with one exception.  I like how you specified Chrome requirements as the baseline, but how do you know that Chrome "represents the greater set of platforms"?  Making a claim requires some backup citation...
