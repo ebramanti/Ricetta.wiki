@@ -70,7 +70,7 @@ This activity diagram allows for the application checking functionality to be se
         char* convert( int dd, int mm, int yyyy ) {
            if( !(dd > 0 && dd <= lengthOfMonth(mm,yyyy) && mm > 0 && mm < 13) )
               throw;
-        }
+        
         int dayNumber = dd % 7;
         for( int y = 0; y < yy; y++ )
            dayNumber = (dayNumber + 365 + isLeapYear(y)) % 7;
