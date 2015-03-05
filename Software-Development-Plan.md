@@ -98,8 +98,10 @@ Ricetta will support Safari on iOS, Chrome on Android, and Internet Explorer on 
 * iOS 8.0+
 * Android 4.4+
 * Windows Phone 8.1+
+
 ###4.2.2 Software Resources
 Software resources used in Ricetta are defined in this section of the development plan. This section divides up software by software stack components, with general software used in the final section.
+
 ####4.2.2.1 API (Go, Neo4j, Javascript)
 * go-json-rest: RESTful JSON API framework for Golang
 * Neo4j - Java-based graph database with a RESTful API for accessing data
