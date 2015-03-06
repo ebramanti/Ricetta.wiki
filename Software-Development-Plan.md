@@ -51,7 +51,7 @@ Ricetta's development plan has been broken into two parts. The first portion of 
     - Includes improved CSS and styling
     - Logo and planned design paradigm will be shipped with this release
     - Any needed improvements to API (testing) & JS app shipped with this deliverable
-* **Final Release **
+* **Final Release**
     - Completion by Week 17
     - Final, polished release deployed and hosted at https://ricetta.io
     - Includes any final changes to API, JS app and CSS/styling
@@ -61,6 +61,7 @@ In this section, the necessary resources to complete Ricetta will be discussed. 
 ### 4.2.1 Hardware Resources
 #### 4.2.1.1 API Server & Database (Neo4j)
 There will be a separate computer required for the Ricetta API and Neo4j database, meeting a necessary separation of concerns as planned in Ricetta's development. The specs are listed below for the computer.
+
 **DigitalOcean $10 Tier Droplet**
 * 1 CPU
 * 1 GB RAM
@@ -69,6 +70,7 @@ There will be a separate computer required for the Ricetta API and Neo4j databas
 
 ####4.2.1.2 Web Application Server
 The Ricetta web application will be served from its own server instance, and will fulfill the needs of serving a single page application that connects to the external Ricetta API. Specs for this server are listed below.
+
 **DigitalOcean $10 Tier Droplet**
 * 1 CPU
 * 1 GB RAM
@@ -124,12 +126,14 @@ Software resources used in Ricetta are defined in this section of the developmen
 
 ## 4.3 Project Organization
 As outlined above, this project will have three major deliverables. Project developed will be organized in a similar fashion, with the second and third deliverable being reorganized into one big portion of the project:
+
 1. API
 2. JS Web Application
 
 These two components make up the full stack of Ricetta, and are both essential to completion and release of this application.
 ### 4.3.1 API
 The API is the core of all data manipulation, persistence, and retrieval of Ricetta. Therefore, it is being developed first before the front-end interface. The API wil allow for user sign-in, viewing of all public recipes in the Curator, and personal persistence and sorting of recipes. Development will be approached in this order, with subsequent unit tests written at each step:
+
 1. User Accounts: Signup, Login
 2. Recipe Manipulation: Creation, Retrieval, Update, Deletion
 3. Curator functionality: Retrieval of public recipes
@@ -137,6 +141,7 @@ The API is the core of all data manipulation, persistence, and retrieval of Rice
 
 ### 4.3.2 Javascript Web App
 After the API is delivered, work will be primarily focused on finishing up the front-end data retrieval and functionality of the Backbone/Marionette application. Ricetta will be accesssed by users through this application, and necessarily depends on a complete API for functionality. However, the Javascript app has its own logic to write and implement, so development shall be approached in this order:
+
 1. Personal Recipe View: full-fledged functionality according to API routes
 2. Curator View: viewing public recipes, and sorting of these recipes
 3. Account/Settings View: Account Management
