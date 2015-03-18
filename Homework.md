@@ -185,17 +185,17 @@ One immediately apparent bug is the lack of checking if the denominator is 0. If
 
 ##Problem 9.1
 ####During the software change process, the programmer has already done refactoring during the prefactoring phase. Why is postfactoring needed?
-Postfactoring is needed to prevent code decay, and also to make future software evolution seamless. Postfactoring also aims for good code structure. This is performed after prefactoring because this type of cleanup needs to happen after actualization. This allows for those maintaining the software project to encounter clean, logical code structure in future development.
+Postfactoring is needed to prevent code decay, make future software evolution seamless, and aim for good code structure. This is performed after prefactoring because this type of cleanup needs to happen after actualization. This allows for those maintaining the software project to encounter clean, logical code structure in future development.
 
 ##Problem 9.3
 ####Associate the following types of refactoring with prefactoring and postfactoring. Justify each decision.
-1. Move function from one class to another. -> Postfactoring
+1. Move function from one class to another. -> **Postfactoring**
 <p>Functions have to have been implemented, which means methods have been actualized. This means that moving a function is postfactoring, because it happens after this actualization.</p>
-2. Extract superclass -> Prefactoring
+2. Extract superclass -> **Prefactoring**
 <p>This occurs because methods need to be actualized, but the superclass needs to be modified in order to represent these subclasses. That means that the superclass is prefactored, because it happens before this actualization.</p>
-3. Extract component class -> Prefactoring
+3. Extract component class -> **Prefactoring**
 <p>This happens before method implementation so that the code is organized well before methods are implemented. This falls squarely within prefactoring.</p>
-4. Merge classes -> Postfactoring
+4. Merge classes -> **Postfactoring**
 <p>Merging classes means that the methods have been actualized, which suggests that merging classes that now exist is a postfactoring task.</p>
 
 ##Problem 9.4
