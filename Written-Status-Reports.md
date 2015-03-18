@@ -23,3 +23,28 @@ This page of the Wiki contains written status reports for CMSI 402.
 * Frisby async issues may be unavoidable, and may force me to switch to a different framework
 * Have a lot of interviews for jobs and a test on Monday, may not be able to meet signup/login completion goal in SDP
 * Need to continue upgrading data models that I've made so that it creates less problems when implementing in the query layer
+
+# Written Status Report 2
+## General Information
+* Name: Edward Bramanti
+* Project Name: Ricetta
+* Date: March 18, 2015
+* Period Covered: 3/11-3/18
+
+##Accomplishments Since Last Report
+* Implemented API layer for the login route
+* Added validation for Recipes in Go structs
+* Improved function names for service layer
+
+##Scheduled Tasks to be Done
+* Complete service and query logic for login (JSON Web Tokens vs. UUID token)
+* Implement recipe creation service and query logic
+* Implement editing of recipes
+
+##Risks/Concerns/Problems
+* Recipe CRUD operations
+  - Validation (requires a lot of unit testing)
+  - Service layer logic (what queries to call depending on recipe attributes)
+  - Query layer logic (making sure Neo4j queries connect nodes with proper relationships)
+* Authentication decisions
+  - Adding new JSON web tokens vs. using UUID tokens stored in HTTP header
