@@ -179,3 +179,148 @@ Unit testing focuses more on testing the modules that make up the codebase of th
      }
 
 One immediately apparent bug is the lack of checking if the denominator is 0. If 0 is passed in for the denominator, there is no check and it will cause an execution error. Another bug is `return x/y`. Since that expression is integer division, it will return as 0 instead of the expected double value. Therefore, the values must be casted to doubles before the division is performed. One optimization for the program could be returning the numerator if the numerator is 0, and returning the numerator if the denominator is equal to 1.
+
+
+# Homework 3
+
+##Problem 9.1
+####During the software change process, the programmer has already done refactoring during the prefactoring phase. Why is postfactoring needed?
+Postfactoring is needed to prevent code decay, and also to make future software evolution seamless. Postfactoring also aims for good code structure. This is performed after prefactoring because this type of cleanup needs to happen after actualization. This allows for those maintaining the software project to encounter clean, logical code structure in future development.
+
+##Problem 9.3
+####Associate the following types of refactoring with prefactoring and postfactoring. Justify each decision.
+1. Move function from one class to another. -> Postfactoring
+<p>Functions have to have been implemented, which means methods have been actualized. This means that moving a function is postfactoring, because it happens after this actualization.</p>
+2. Extract superclass -> Prefactoring
+<p>This occurs because methods need to be actualized, but the superclass needs to be modified in order to represent these subclasses. That means that the superclass is prefactored, because it happens before this actualization.</p>
+3. Extract component class -> Prefactoring
+<p>This happens before method implementation so that the code is organized well before methods are implemented. This falls squarely within prefactoring.</p>
+4. Merge classes -> Postfactoring
+<p>Merging classes means that the methods have been actualized, which suggests that merging classes that now exist is a postfactoring task.</p>
+
+##Problem 9.4
+####From the following function printPosition(), extract a new function that returns the position of the beginning of a given string in a given text.
+    void printPosition() {
+        int i, j;
+        char text[1024] = "1234567890";
+        int text_length = 10;
+        char array_to_search1[4] = "23";
+        int array_to_search1_length = 2;
+        int position1 = -1;
+        for( i = 0; i < text_length - array_to_search1_length + 1; i++ ) {
+           bool found = true;
+           for( j = 0; j < array_to_search1_length; j++ )
+              if( text[i+j] != array_to_search1[j] )
+                 found = false;
+           if( found ) {
+              position1 = i;
+              break;
+           }
+        }
+        cout << position1;
+    }
+    
+I have pulled out a function named positionOfString, which takes in the necessary parameters to return the position of the beginning of a given string in a given text.
+    
+    int positionOfString(char[] text, int text_length, char[] array_to_search1, int array_to_search1_length) {
+        int i, j;
+        int result = -1;
+        for( i = 0; i < text_length - array_to_search1_length + 1; i++ ) {
+            bool found = true;
+            for( j = 0; j < array_to_search1_length; j++ ) {
+               if( text[i+j] != array_to_search1[j] ) {
+                  found = false;
+               }
+            }
+            if( found ) {
+               result = i;
+               break;
+            }
+        }
+        return result;
+    }
+
+##Problem 9.5
+####The following program calulates the square root of the absolute value of a given number. The program contains duplicate code, dead code, and variables without a meaning. Apply refactoring, and justify your decisions.
+
+     public class A {
+        public static void main( String args[] ) {
+           double c = Double.parseDouble( args[0] );
+           if( c > 0 ) {
+              double t = c;
+              double EPSILON = ie-15;
+              while( Math.abs( t - c/t ) > t * EPSILON ) {
+                 t = (c/t + t) / 2.0;
+              }
+              System.out.println( t );
+           } else {
+              double t = c;
+              c = -c;
+              double EPSILON = 1e-15;
+              while( Math.abs( t - c/t ) > t * EPSILON ) {
+                 t = (c/t + t) / 2.0;
+              }
+              System.out.println( t );
+        }
+           if( c < 0 ) {
+              System.out.println( «Error: the number is
+                                    smaller than 0» );
+           }
+        }
+     }
+
+Since the absolute value is always taken, there is no need to check if the parsed double is greater than 0. In addition, I refactored the logic into a separate function so that it actually returns the square root of an absolute value. Finally, I used Math.sqrt. Since Math.abs is already being used, it is much simpler to just call Math.sqrt as well.
+
+    public class AbsoluteRoot {
+        public double absoluteRoot(double number) {
+            return Math.sqrt(Math.abs(number));
+        }
+    
+        public static void main(String[] args) {
+            try {
+                double c = Double.parseDouble(args[0]);
+                System.out.println(absoluteRoot(c));
+            } catch (Exception e) {
+                e.toString();
+            }
+        }
+    }
+
+##Problem 15.2
+####Name two causes of code decay.
+
+One cause of code decay is concept location. If there is a decayed structure of the code, it complicates unit testing and code inspection. It makes the software package increasingly unpredictable. Insufficient knowledge is another one of the reasons for code decay. If the domain of the software is not known to the programmer, the new code the programmer produces may not mesh well with the old code. This can result in code decay.
+
+##Problem 15.4
+####Suppose that you have a method in the code that calculates a day for a given date within year 2011, and it has a day and a month as parameters. How would you wrap this method so that it calculates a correct date for the year 2012?
+
+If you wrap the method, there are two conditions you need to check for in 2012. If it is before February 29th, you increment the day by 1. If it is after February 29th, then you need to increment by 2 days since you must take leap year into account. This will allow days in 2012 to be printed correctly using a 2011 date method.
+
+##Problem 15.7
+####What is the difference between homogeneous and heterogeneous software?
+Homogeneous software means that all modules of the software package are in the same stage of the software life span. Heterogenous software means that the software package is broken into components where some modules are evolvable and some modules are decayed and can not be evolved any further. There are also stabilized modules in heterogeneous software that do not need to be change. The obvious difference is the component nature of heterogeneous software, where each part is in a different life stage.
+
+##Problem 15.11
+####What is the difference between reverse engineering and reengineering?
+Reverse engineering is where programmers analyze old code, and extract relevant information from it. It is the first task of reengineering. Reengineering reverses code decay, while requiring an arduous process to do so. Reverse engineering is the first step in this process, with forward engineering occurring after this is complete.
+
+##Problem 12.3
+####In Awesome Software Company (ASC) developers are rewarded based on their productivity as measured by LOC/day.
+1. _What are the advantages and disadvantages of such a criterion?_
+<p>The advantage is that more code will be written since rewards are based on the lines of code. The disadvantage of this methodology is that it will not necessarily produce good code. In most cases, it will probably cause damage to the code base.</p>
+2. _One developer, Bob, decides to increase his productivity by repeating the same lines of code. What are the effects of such a practice during software evolution?_
+<p>One problem is that the code is not DRY because the same function is being repeated over and over. An even greater side effect is if the repeated code needs to be updated, it has to be updated in every place where that code was copied. If the repeated code was a function and called in each of these instances, the logic would only need to be changed once.</p>
+3. _After a while, the manager detects a higher defect density in the code written by Bob. What type of verification should the manager use to detect the problems introduced by Bob?_
+<p>Using SIP can help detect problems that Bob may be introducing into the code earlier. Since it is a verification process, it will allow for iterative fixes and catching this duplicated code earlier so that he will not continue making the same mistake.</p>
+
+##Problem 12.8
+####What is a defect log? Why is it important to keep it?
+A defect log monitors the known defects in the code. It can be used to determine which tasks are most likely to introduce a defect, the average time to fix a bug, and how many unfixed defects there are in a codebase at any given time.
+
+##Problem 13.4
+####What is the advantage of separating programmers into developers and testers?
+The advantage of separating out programmers in this way is that it prevents conflict of interest. Developers may be tempted to overlook cases in their code, but independent testers do not have this temptation. Their decisions in the creation of a test suite is inherently less biased than the developers who have worked on the software product.
+
+##Problem 13.10
+####Is "extreme programming" a variation on AIP or DIP? [Instructor note: Justify your choice.]
+Extreme programming is a variation on AIP. The reason it is a variation on AIP is because it focuses on small releases so that feedback from customers is received quickly. This is an iterative process. Another example of how extreme programming is like AIP is it involves planning of these iterations, which prioritizes change requests. These quick iterations closely model the agile iterative process.
