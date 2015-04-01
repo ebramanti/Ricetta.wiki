@@ -48,3 +48,26 @@ This page of the Wiki contains written status reports for CMSI 402.
   - Query layer logic (making sure Neo4j queries connect nodes with proper relationships)
 * Authentication decisions
   - Adding new JSON web tokens vs. using UUID tokens stored in HTTP header
+
+# Written Status Report 3
+## General Information
+* Name: Edward Bramanti
+* Project Name: Ricetta
+* Date: April 1, 2015
+* Period Covered: 3/25-4/1
+
+##Accomplishments Since Last Report
+* Implemented a majority of the validation for recipes
+* Stubbed out creation function for CreateRecipe route
+* Added validation for tags
+
+##Scheduled Tasks to be Done
+* Complete service and query logic for recipe creation
+* Implement recipe retrieval for users
+* Stub out Ricetta Curator endpoints
+
+##Risks/Concerns/Problems
+* No front-end implemented yet
+  - Nothing for poster review next week
+* CSS difficulties
+  - No decisions made on framework or style
