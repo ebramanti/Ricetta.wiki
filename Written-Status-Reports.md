@@ -71,3 +71,28 @@ This page of the Wiki contains written status reports for CMSI 402.
   - Nothing for poster review next week
 * CSS difficulties
   - No decisions made on framework or style
+
+# Written Status Report 4
+## General Information
+* Name: Edward Bramanti
+* Project Name: Ricetta
+* Date: April 15, 2015
+* Period Covered: 4/8-4/15
+
+##Accomplishments Since Last Report
+* Laid Marionette foundation
+* Implemented models for login and signup
+* Continued work on returning recipes to users
+
+
+##Scheduled Tasks to be Done
+* Finish GetRecipe
+* Begin implementation of EditRecipe
+
+
+##Risks/Concerns/Problems
+* CORS issues
+* Deleting recipes may not be implemented
+* Conflicts with handles in database
+* Front-end CSS
+  - No concrete decision on framework (Bootstrap vs. Skeleton)
